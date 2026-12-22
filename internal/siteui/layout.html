@@ -1,0 +1,17 @@
+{{define "head"}}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{.}} · 个人车辆记录</title>
+  <link rel="icon" href="/demo/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/demo/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>{{end}}
+
+{{define "brand"}}<a class="brand" href="/demo/"><img src="/demo/assets/mark.svg" alt="" width="30" height="30">个人车辆记录</a>{{end}}
+{{define "foot"}}<footer class="wrap site-foot"><span>个人车辆记录 · 独立项目</span><div><a href="/demo/">浏览示例数据</a></div></footer>
+</body></html>{{end}}
+{{define "csrf"}}<input type="hidden" name="csrf" value="{{.}}">{{end}}

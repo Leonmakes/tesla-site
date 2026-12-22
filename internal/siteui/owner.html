@@ -1,0 +1,65 @@
+{{template "head" "车主记录"}}
+<header class="site-head"><div class="wrap head-row">{{template "brand"}}
+  <form method="post" action="/logout">{{template "csrf" .CSRF}}<button class="login-link" type="submit">退出登录</button></form>
+</div></header>
+<nav class="site-nav" aria-label="车主页面"><div class="wrap nav-row">
+  <a href="/owner/" {{if not .Mobile}}aria-current="page"{{end}}>车主概览</a>
+  <a href="/owner/mobile" {{if .Mobile}}aria-current="page"{{end}}>手机概览</a>
+  <a href="#history">历史记录</a><a href="#report">行驶与充电统计</a><a href="#tracks">轨迹</a><a href="#timeline">状态时间线</a><a href="#settings">站内设置</a><a href="#export">导出</a>
+</div></nav>
+<main id="content" tabindex="-1">
+  <div class="lead"><div class="wrap owner-lead"><h1>{{if .Mobile}}手机概览{{else}}车主概览{{end}}</h1></div></div>
+  <div class="wrap owner-body">
+    <section aria-labelledby="status"><h2 id="status">连接状态</h2>
+      <dl class="metrics owner-status">
+        <div class="metric"><dt class="metric-label">网站会话</dt><dd>已登录</dd></div>
+        <div class="metric"><dt class="metric-label">特斯拉授权</dt><dd>
+          {{if eq .Status.Authorization "valid"}}有效{{else if eq .Status.Authorization "reauthorize"}}已失效{{else}}未授权{{end}}
+        </dd></div>
+        <div class="metric"><dt class="metric-label">车辆推送</dt><dd>
+          {{if eq .Status.Push "active"}}接收中{{else if eq .Status.Push "stopped"}}已停止{{else}}状态未知{{end}}
+        </dd></div>
+      </dl>
+      {{if eq .Status.Authorization "reauthorize"}}<p class="owner-notice">采集授权已失效。你仍可查看和导出已有历史。<a href="/login?state=authorization_expired">重新授权</a></p>{{end}}
+    </section>
+    <section id="history"><h2>历史记录</h2>
+      {{if .History}}<ol class="owner-history">
+        {{range .History}}<li class="panel">
+          <h3>{{if eq .Kind "trip"}}行程{{else}}充电{{end}}{{if .Place}} · {{.Place}}{{end}}</h3>
+          <p><time>{{date .Start}}</time> 至 <time>{{date .End}}</time>（北京时间）</p>
+          <p>{{if eq .Kind "trip"}}{{kilo .DistanceM}} km · 行驶用电 {{kilo .EnergyWh}} kWh{{else}}充入 {{kilo .EnergyWh}} kWh{{end}}</p>
+          {{if eq .Kind "charge"}}
+          <form method="post" action="/api/private/payment" class="toolbar owner-payment">
+            {{template "csrf" $.CSRF}}<input type="hidden" name="id" value="{{.ID}}">
+            <label>本次实付（分）<input type="number" name="paid_fen" min="0" step="1" inputmode="numeric" value="{{fen .PaidFen}}" placeholder="未填"></label>
+            <button type="submit">保存实付</button>
+          </form>{{end}}
+        </li>{{end}}
+      </ol>{{else}}<p class="owner-empty">暂无车主历史记录。</p>{{end}}
+    </section>
+    {{template "telemetry" .}}
+    <section id="settings"><h2>站内设置</h2>
+      <form class="panel owner-settings" method="post" action="/api/private/settings">
+        {{template "csrf" .CSRF}}
+        <fieldset><legend>充电电价</legend><div class="owner-inputs">
+          <label>家充（分/kWh）<input type="number" min="0" step="1" inputmode="numeric" name="home_fen_per_kwh" value="{{fen .Settings.HomeFenPerKWh}}" placeholder="未填"></label>
+          <label>公共桩（分/kWh）<input type="number" min="0" step="1" inputmode="numeric" name="public_fen_per_kwh" value="{{fen .Settings.PublicFenPerKWh}}" placeholder="未填"></label>
+        </div></fieldset>
+        <fieldset><legend>提醒规则</legend><div class="owner-rules">
+          {{range rules}}<label><input type="checkbox" name="rules" value="{{.}}" {{if index $.Settings.Rules .}}checked{{end}}> {{ruleLabel .}}</label>{{end}}
+        </div></fieldset>
+        <fieldset><legend>静默时段（北京时间）</legend><div class="owner-inputs">
+          <label>开始<input required type="time" name="quiet_start" value="{{.Settings.QuietStart}}"></label>
+          <label>结束<input required type="time" name="quiet_end" value="{{.Settings.QuietEnd}}"></label>
+        </div></fieldset>
+        <button type="submit">保存站内设置</button>
+      </form>
+    </section>
+    <section id="export"><h2>导出车辆记录</h2>
+      <div class="toolbar"><a class="button" href="/api/private/export/trips.csv" download>行程 CSV</a>
+        <a class="button" href="/api/private/export/charges.csv" download>充电 CSV</a>
+        <a class="button" href="/api/private/export/all.json" download>全部记录 JSON</a></div>
+    </section>
+  </div>
+</main>
+{{template "foot"}}

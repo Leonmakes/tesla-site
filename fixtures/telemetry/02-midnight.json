@@ -1,0 +1,113 @@
+[
+  {
+    "id": "night-start",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "start",
+    "at": "2026-12-31T23:40:00+08:00",
+    "received_at": "2026-12-31T23:40:01+08:00",
+    "place": "纸桥台",
+    "point": {
+      "x": 465,
+      "y": 390
+    }
+  },
+  {
+    "id": "night-west",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2026-12-31T23:45:00+08:00",
+    "received_at": "2026-12-31T23:45:02+08:00",
+    "point": {
+      "x": 507,
+      "y": 414
+    },
+    "distance_m": 2000,
+    "energy_wh": 300
+  },
+  {
+    "id": "night-disconnect",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "disconnect",
+    "at": "2026-12-31T23:50:00+08:00",
+    "received_at": "2026-12-31T23:50:01+08:00",
+    "point": {
+      "x": 566,
+      "y": 458
+    }
+  },
+  {
+    "id": "night-reconnect",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "reconnect",
+    "at": "2027-01-01T03:10:00+08:00",
+    "received_at": "2027-01-01T03:10:03+08:00",
+    "point": {
+      "x": 840,
+      "y": 593
+    }
+  },
+  {
+    "id": "night-east",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2027-01-01T03:20:00+08:00",
+    "received_at": "2027-01-01T03:20:02+08:00",
+    "point": {
+      "x": 932,
+      "y": 640
+    },
+    "distance_m": 2000,
+    "energy_wh": 300
+  },
+  {
+    "id": "night-end",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "end",
+    "at": "2027-01-01T03:30:00+08:00",
+    "received_at": "2027-01-01T03:30:01+08:00",
+    "place": "方盒坡",
+    "point": {
+      "x": 985,
+      "y": 675
+    },
+    "distance_m": 1000,
+    "energy_wh": 150
+  },
+  {
+    "id": "next-charge-start",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-next-charge",
+    "kind": "charge",
+    "stage": "start",
+    "at": "2027-01-01T03:40:00+08:00",
+    "received_at": "2027-01-01T03:40:01+08:00",
+    "place": "方盒坡",
+    "soc_pct": 36,
+    "measurement": "battery_input",
+    "rate_fen_per_kwh": 100
+  },
+  {
+    "id": "next-charge-end",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-next-charge",
+    "kind": "charge",
+    "stage": "end",
+    "at": "2027-01-01T04:05:00+08:00",
+    "received_at": "2027-01-01T04:05:01+08:00",
+    "soc_pct": 60,
+    "energy_wh": 12000,
+    "paid_fen": 450
+  }
+]

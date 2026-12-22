@@ -1,0 +1,75 @@
+/* 写实: the car itself on a pale floor, like the picture on the in-car screen. */
+:root[data-skin=real] {
+  color-scheme:light;
+  --bg:#e9ebed; --head:#e9ebed; --surface:#fff; --raised:#f1f3f4; --field:#fff;
+  --ink:#16191b; --muted:#5a6268; --line:#e3e6e8; --line-strong:#b9c0c5; --focus:#0b63ce;
+  --green:#12753f; --amber:#1f55ab; --badge-bg:#fff; --badge-ink:#8a5200; --badge-line:#fff;
+  --series-1:#3d5a73; --series-2:#c07a1f; --bar:#c9cfd3; --bar-now:#3d5a73; --dot:#8a9399;
+  --map-ground:#eef0f1; --map-block:#e4e7e9; --map-block-2:#e9ecee; --map-road:#fff; --map-track:#2563c9; --map-label:#16191b; --map-halo:#fff;
+  --state-driving:#2563c9; --state-charging:#2aa866; --state-sentry:#eba63a; --state-awake:#6f9bc4; --state-sleep:#cbd2d7; --state-unknown:#8f979c;
+  --radius:22px; --radius-s:12px;
+  --num:"Segoe UI Variable Display","SF Pro Display","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+}
+[data-skin=real] body { background:linear-gradient(#dfe2e4,#f3f4f5 300px,#e9ebed 640px) no-repeat,var(--bg) }
+[data-skin=real] .site-head { background:#e2e5e7; border:0 }
+[data-skin=real] .brand img { background:var(--ink); border-radius:9px; padding:5px }
+[data-skin=real] .skins fieldset { background:#ffffff80; border-color:transparent; border-radius:14px }
+[data-skin=real] .skins label { border-radius:11px }
+[data-skin=real] .skins label:has(:checked) { background:#fff }
+[data-skin=real] .login-link { background:var(--ink); color:#fff; border:0; border-radius:12px }
+[data-skin=real] .site-nav { border:0; background:none }
+[data-skin=real] .nav-row { gap:4px }
+[data-skin=real] .nav-row a { padding:7px 15px; border:0; border-radius:18px }
+[data-skin=real] .nav-row [aria-current=page] { background:#fff; font-weight:650 }
+[data-skin=real] .lead { border:0; background:none }
+[data-skin=real] .lead h1 { font-weight:680 }
+.car3d { width:100%; max-width:480px; height:150px; opacity:0; transition:opacity .35s }
+.car3d.ready { opacity:1 }
+.car3d canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:pan-y }
+.car3d canvas:active { cursor:grabbing }
+[data-skin=real] .lead-home { overflow-x:clip }
+[data-skin=real] .lead-home .lead-inner { display:block; padding-block:18px 0 }
+[data-skin=real] .lead-home .lead-text { padding:0; text-align:center }
+[data-skin=real] .lead-home h1 { font-size:clamp(34px,3.6vw,48px) }
+[data-skin=real] .lead-home .lead-art { justify-content:center; overflow:visible; margin-top:4px }
+[data-skin=real] .lead-home .car3d { max-width:none; height:clamp(300px,33vw,440px) }
+[data-skin=real] .vitals { position:relative; background:#fff; border-radius:var(--radius); padding:20px 28px; margin-top:-8px; gap:0 28px }
+[data-skin=real] .vitals>div+div { border-left:1px solid var(--line); padding-left:28px }
+[data-skin=real] .vitals dd { font-weight:600 }
+[data-skin=real] .vitals>div:first-child dd { display:flex; align-items:baseline; flex-wrap:wrap }
+[data-skin=real] .soc { border-radius:4px }[data-skin=real] .soc-fg { fill:#2aa866 }
+[data-skin=real] :is(.panel,.metrics,.drive-stats,.drive-trip-list,.drive-charge-table,.drive-places ol,.drive-charge-facts,.drive-plot,.ins-panel,.ins-scroll,.ins-rules,.ins-mail,.ins-mail-list,.drive-map-shell) { border:0 }
+[data-skin=real] :is(.section-head,.drive-section-title,.ins-heading) { border:0; padding:0 4px; margin-bottom:10px }
+[data-skin=real] :is(.metric strong,.record-row strong,.car-top>span) { font-weight:600 }
+[data-skin=real] .home-body { padding-top:28px }
+[data-skin=real] .home-grid { gap:28px 20px }
+[data-skin=real] .home-trips .record-row>strong { color:var(--amber) }
+[data-skin=real] .record-row { padding:13px 20px }
+[data-skin=real] .health { padding:20px 24px }
+[data-skin=real] .map-preview p { border:0; padding:13px 20px }
+[data-skin=real] .car-shell { fill:#5d6b78; stroke:#39434c }[data-skin=real] .car-glass { fill:#23292d }
+[data-skin=real] .drive-trip-list button[aria-pressed=true] { background:#e8eef6 }
+[data-skin=real] .report-highlight { border:0; gap:14px }
+[data-skin=real] .report-highlight>div { border:0!important; background:#fff; border-radius:var(--radius); padding:18px 22px }
+[data-skin=real] .drive-map-road { stroke-width:13px }
+[data-skin=real] .drive-map-svg .track-path { stroke-dasharray:none; stroke-width:4.5px }
+[data-skin=real] .drive-map-svg .atlas-path { stroke-width:5px }
+[data-skin=real] .ins-bar,[data-skin=real] .ins-bar-now { rx:7px }
+.car-options { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 22px; padding-bottom:14px }
+.car-options fieldset { display:flex; margin:0; padding:0; border:0 }
+.paints { gap:4px }
+.cars { background:#fff9; border-radius:18px }
+.cars label { position:relative; padding:7px 16px; border-radius:18px; color:var(--muted); font-size:14px; cursor:pointer }
+.cars label:has(:checked) { background:#fff; color:var(--ink); font-weight:650 }
+.car-options legend,.car-options input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.paints label { position:relative; padding:8px; border-radius:50%; cursor:pointer }
+.paints svg { display:block; width:24px; height:24px; border-radius:50%; box-shadow:0 0 0 1px #0002 }
+.paints label:has(:checked) svg { box-shadow:0 0 0 3px #eceef0,0 0 0 5px var(--ink) }
+.car-options label:has(:focus-visible) { outline:3px solid var(--focus); outline-offset:-1px }
+@media (max-width:680px) {
+  .car3d { height:104px }
+  [data-skin=real] .lead-home .car3d { height:230px }
+  [data-skin=real] .vitals { margin-top:0; padding:16px 18px; gap:14px }
+  [data-skin=real] .vitals>div+div { border:0; padding:0 }
+  [data-skin=real] .home-grid { gap:24px }
+}

@@ -1,0 +1,31 @@
+# 密钥和配置
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 依赖
+node_modules/
+/dist/
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# 日志
+*.log
+logs/
+
+# 下载的原始车模
+*.glb

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "morning-start",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-morning",
+    "kind": "trip",
+    "stage": "start",
+    "at": "2026-12-30T08:00:00+08:00",
+    "received_at": "2026-12-30T08:00:02+08:00",
+    "place": "齿轮湾",
+    "point": {
+      "x": 160,
+      "y": 580
+    }
+  },
+  {
+    "id": "morning-end",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-morning",
+    "kind": "trip",
+    "stage": "end",
+    "at": "2026-12-30T08:11:00+08:00",
+    "received_at": "2026-12-30T08:11:02+08:00",
+    "place": "纸桥台",
+    "point": {
+      "x": 465,
+      "y": 390
+    },
+    "distance_m": 2000,
+    "energy_wh": 300
+  },
+  {
+    "id": "morning-sample",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-morning",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2026-12-30T08:05:00+08:00",
+    "received_at": "2026-12-30T08:11:06+08:00",
+    "point": {
+      "x": 305,
+      "y": 490
+    },
+    "distance_m": 4000,
+    "energy_wh": 600
+  },
+  {
+    "id": "charge-start",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-charge",
+    "kind": "charge",
+    "stage": "start",
+    "at": "2026-12-30T09:00:00+08:00",
+    "received_at": "2026-12-30T09:00:03+08:00",
+    "place": "纸桥台",
+    "soc_pct": 55,
+    "measurement": "ac_input",
+    "rate_fen_per_kwh": 65
+  },
+  {
+    "id": "charge-meter",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-charge",
+    "kind": "charge",
+    "stage": "sample",
+    "at": "2026-12-30T09:30:00+08:00",
+    "received_at": "2026-12-30T09:30:01+08:00",
+    "energy_wh": 5000,
+    "soc_pct": 64
+  },
+  {
+    "id": "charge-end",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-charge",
+    "kind": "charge",
+    "stage": "end",
+    "at": "2026-12-30T10:10:00+08:00",
+    "received_at": "2026-12-30T10:10:03+08:00",
+    "energy_wh": 4000,
+    "soc_pct": 75
+  },
+  {
+    "id": "park-start",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-park",
+    "kind": "parking",
+    "stage": "start",
+    "at": "2026-12-30T10:10:30+08:00",
+    "received_at": "2026-12-30T10:10:31+08:00",
+    "place": "纸桥台",
+    "soc_pct": 75
+  },
+  {
+    "id": "park-end",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-park",
+    "kind": "parking",
+    "stage": "end",
+    "at": "2026-12-30T18:20:00+08:00",
+    "received_at": "2026-12-30T18:20:02+08:00",
+    "soc_pct": 74
+  }
+]

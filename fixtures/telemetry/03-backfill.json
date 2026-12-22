@@ -1,0 +1,69 @@
+[
+  {
+    "id": "buffer-east",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2027-01-01T03:15:00+08:00",
+    "received_at": "2027-01-01T06:01:00+08:00",
+    "point": {
+      "x": 880,
+      "y": 612
+    },
+    "distance_m": 1500,
+    "energy_wh": 180
+  },
+  {
+    "id": "buffer-meter",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2027-01-01T01:00:00+08:00",
+    "received_at": "2027-01-01T06:01:01+08:00",
+    "distance_m": 1500,
+    "energy_wh": 270
+  },
+  {
+    "id": "buffer-west",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-midnight",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2026-12-31T23:48:00+08:00",
+    "received_at": "2027-01-01T06:01:02+08:00",
+    "point": {
+      "x": 545,
+      "y": 440
+    },
+    "distance_m": 1000,
+    "energy_wh": 200
+  },
+  {
+    "id": "buffer-charge",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-charge",
+    "kind": "charge",
+    "stage": "sample",
+    "at": "2026-12-30T09:45:00+08:00",
+    "received_at": "2027-01-01T06:01:03+08:00",
+    "energy_wh": 1000,
+    "soc_pct": 68
+  },
+  {
+    "id": "morning-sample",
+    "vehicle_id": "demo-paper-car",
+    "activity_id": "paper-morning",
+    "kind": "trip",
+    "stage": "sample",
+    "at": "2026-12-30T08:05:00+08:00",
+    "received_at": "2027-01-01T06:01:04+08:00",
+    "point": {
+      "x": 305,
+      "y": 490
+    },
+    "distance_m": 4000,
+    "energy_wh": 600
+  }
+]

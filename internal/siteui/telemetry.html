@@ -1,0 +1,46 @@
+{{define "telemetry"}}
+<section id="report" aria-labelledby="report-title">
+  <h2 id="report-title">行驶与充电统计{{with .Period}} · {{.}}{{end}}</h2>
+  <div class="owner-period">
+    <form method="get" action="{{if .Mobile}}/owner/mobile{{else}}/owner/{{end}}#report">
+      <label>月份 <input type="month" name="month" required></label><button type="submit">查月报</button>
+    </form>
+    <form method="get" action="{{if .Mobile}}/owner/mobile{{else}}/owner/{{end}}#report">
+      <label>日期 <input type="date" name="day" required></label><button type="submit">查日报</button>
+    </form>
+  </div>
+  {{with .Summary}}
+  <dl class="owner-ledger">
+    <div><dt>行程</dt><dd>{{.TripCount}} 次 · {{kilo .DistanceM}} km</dd></div>
+    <div><dt>行驶用电</dt><dd>{{kilo .DriveWh}} kWh · {{whPerKm .WhPerKm}}</dd></div>
+    <div><dt>充入量</dt><dd>{{.ChargeCount}} 次 · {{kilo .ChargedWh}} kWh</dd></div>
+    <div><dt>{{if .UnpricedCharges}}已知费用小计{{else}}充电费用{{end}}</dt><dd>{{yuan .KnownCostFen}} 元</dd></div>
+  </dl>
+  <p>实付 {{yuan .PaidFen}} 元 · 估算 {{yuan .EstimatedFen}} 元{{if .UnpricedCharges}} · {{.UnpricedCharges}} 笔未定价{{end}}</p>
+  {{end}}
+</section>
+<section id="tracks"><h2>行程轨迹</h2>
+  {{range .Telemetry.Trips}}
+    <figure class="panel owner-track">
+      <figcaption>{{.From}} → {{.To}} · {{date .Start}}</figcaption>
+      {{if .Segments}}
+      <svg viewBox="{{trackBounds .Segments}}" role="img" aria-label="{{.From}}到{{.To}}的画布轨迹">
+        {{range .Segments}}
+          {{if eq (len .) 1}}{{with index . 0}}<circle cx="{{.X}}" cy="{{.Y}}" r="2"></circle>{{end}}
+          {{else}}<polyline points="{{segmentPoints .}}"></polyline>{{end}}
+        {{end}}
+      </svg>
+      {{else}}<p>暂无轨迹点</p>{{end}}
+      {{range .TrackGaps}}<p class="owner-gap">轨迹缺段 · {{date .Start}} 至 {{date .End}}</p>{{end}}
+    </figure>
+  {{else}}<p>暂无行程轨迹。</p>{{end}}
+</section>
+<section id="parking"><h2>停车记录</h2>
+  {{if .Telemetry.Parking}}<ul>{{range .Telemetry.Parking}}<li>{{.Place}} · {{date .Start}} 至 {{date .End}} · 电量 {{.StartSOCPct}}% → {{.EndSOCPct}}%</li>{{end}}</ul>{{else}}<p>暂无停车记录。</p>{{end}}
+</section>
+<section id="timeline"><h2>状态时间线</h2>
+  {{if .Telemetry.Timeline}}<ol class="owner-timeline">{{range .Telemetry.Timeline}}
+    <li><strong>{{stateLabel .State}}</strong> <time>{{date .Start}}</time> 至 {{if .End.IsZero}}尚未恢复{{else}}<time>{{date .End}}</time>{{end}}</li>
+  {{end}}</ol>{{else}}<p>暂无状态记录。</p>{{end}}
+</section>
+{{end}}

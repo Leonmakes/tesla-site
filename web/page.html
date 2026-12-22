@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>{{title}} · 个人车辆记录</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/driving.css">
+  <link rel="stylesheet" href="assets/insights.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="{{page}}">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-head"><div class="wrap head-row">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">个人车辆记录</a>
+    <div class="account"><div class="skins"></div><span class="demo-badge">示例数据</span><a class="login-link" href="login.html">登录</a></div>
+  </div></header>
+  <nav class="site-nav" aria-label="页面"><div class="wrap nav-row">{{nav}}</div></nav>
+  <main id="content" tabindex="-1"><noscript>请启用 JavaScript 以查看本地示例数据。</noscript></main>
+  <footer class="wrap site-foot">{{foot-start}}<div><a href="mobile.html">手机概览</a><a href="about.html">开源 · MIT</a></div>{{foot-end}}</footer>
+</body>
+</html>

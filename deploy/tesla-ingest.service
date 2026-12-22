@@ -1,0 +1,24 @@
+[Unit]
+Description=Import one local vehicle telemetry batch
+
+[Service]
+Type=oneshot
+User=tesla-site
+Group=tesla-site
+WorkingDirectory=/opt/tesla-site
+EnvironmentFile=/etc/tesla-site/shared.env
+ExecStart=/opt/tesla-site/bin/ingest /var/lib/tesla-batches/pending.json
+KillSignal=SIGINT
+MemoryAccounting=yes
+Environment=GOMEMLIMIT=96MiB
+MemoryMax=128M
+MemorySwapMax=0
+UMask=0077
+StateDirectory=tesla-site
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes

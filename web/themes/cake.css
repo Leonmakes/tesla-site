@@ -1,0 +1,20 @@
+/* 草莓蛋糕: the car parked on a strawberry cake, with the numbers set around it. */
+:root[data-skin=cake] {
+  color-scheme:light;
+  --bg:#fbdfe2; --head:#fbdfe2; --surface:#fffaf6; --raised:#ffe9ec; --field:#fff;
+  --ink:#6b2b3b; --muted:#874857; --line:#f7dfe0; --line-strong:#dea3ad; --focus:#a81f3e;
+  --green:#3b6b38; --amber:#b52c49; --badge-bg:#e6f1d9; --badge-ink:#3b5f33; --badge-line:#e6f1d9;
+  --series-1:#d13c57; --series-2:#5a9455; --bar:#f7b9c3; --bar-now:#e4566c; --dot:#dd7d8f;
+  --map-ground:#f9d3d7; --map-block:#fce1e2; --map-block-2:#f3c7cd; --map-road:#fffaf3; --map-track:#d63c57; --map-label:#6b2b3b; --map-halo:#fffaf6;
+  --state-driving:#e4566c; --state-charging:#8dbf7f; --state-sentry:#f6c66d; --state-awake:#f7a9b5; --state-sleep:#f1dcc6; --state-unknown:#a98f8c;
+  --radius:22px; --radius-s:14px; --soft:#fffaf680; --shade:#6b2b3b14;
+  --text:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; --num:"Arial Rounded MT Bold","Trebuchet MS",var(--text);
+}
+[data-skin=cake] .site-foot { border-color:#e9b7bf }
+@media (min-width:681px) {
+  [data-skin=cake] .lead-home .lead-inner { grid-template-columns:minmax(0,1fr); gap:0; padding-block:4px 0 }
+  [data-skin=cake] .lead-home .lead-text { padding:0; text-align:center }
+  [data-skin=cake] .lead-home .lead-art { grid-area:2/1/3/2 }
+  [data-skin=cake] .lead-home .lead-art img { width:min(54%,610px); max-width:none; margin-top:-14px }
+  [data-skin=cake] .lead-home .vitals { grid-area:2/1/3/2; display:grid; grid-template-columns:minmax(0,212px) minmax(0,212px); justify-content:space-between; align-content:center; gap:16px }
+}

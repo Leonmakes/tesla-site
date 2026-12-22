@@ -1,0 +1,24 @@
+{
+  "name": "Model 3",
+  "title": "Tesla model 3 2024",
+  "author": "brandonleong28",
+  "source": "https://sketchfab.com/3d-models/tesla-model-3-2024-36c52f3f89f6439c90310f14e8ff33f2",
+  "license": "CC BY 4.0",
+  "length": 4.72,
+  "turn": 0,
+  "materials": {
+    "Geohoodsub00021Mtl": { "role": "paint", "color": [0.075, 0.092, 0.11], "metal": 0.6, "rough": 0.3 },
+    "Geoextwindow0021Mtl": { "role": "glass", "color": [0.012, 0.015, 0.018], "alpha": 0.72 },
+    "Geodoorr2sub31Mtl": { "role": "glass", "color": [0.01, 0.01, 0.012], "alpha": 0.6 },
+    "Geodoorl2sub31Mtl": { "role": "glass", "color": [0.01, 0.01, 0.012], "alpha": 0.6 },
+    "Geocockpithrsub000332Mtl": { "color": [0.02, 0.025, 0.03], "rough": 0.2 },
+    "Geocockpithrsub000921Mtl": { "color": [0.02, 0.025, 0.03], "rough": 0.2 },
+    "Geodoorl2sub11Mtl": { "color": [0.015, 0.015, 0.017], "rough": 0.25 },
+    "Geohoodsub00031Mtl": { "color": [0.75, 0.76, 0.78], "metal": 1, "rough": 0.15 },
+    "Georimblurlfsub01Mtl": { "color": [0.015, 0.015, 0.016], "rough": 0.5, "keep": 0.45 },
+    "Georimblurlfsub021Mtl": { "color": [0.42, 0.43, 0.45], "metal": 0.85, "rough": 0.34 },
+    "Ln12Mtl": { "color": [0.45, 0.01, 0.015], "metal": 0, "rough": 0.15 },
+    "Ln1Mtl": { "color": [0.7, 0.2, 0.04], "metal": 0, "rough": 0.2 },
+    "Tire1Mtl": { "color": [0.02, 0.02, 0.021], "rough": 0.9, "keep": 0.6 }
+  }
+}

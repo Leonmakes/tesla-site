@@ -1,0 +1,134 @@
+.drive-content {
+  padding-block: 24px 54px;
+  --drive-line: var(--line); --drive-hairline: var(--line); --drive-surface: var(--surface);
+  --drive-fg: var(--ink); --drive-dim: var(--muted); --drive-green: var(--green); --drive-amber: var(--amber);
+  color: var(--drive-fg);
+  font-variant-numeric: tabular-nums;
+}
+.drive-content *, .drive-content *::before, .drive-content *::after { box-sizing: border-box; }
+.drive-content [hidden] { display: none !important; }
+.drive-toolbar {display: flex;align-items: center; flex-wrap: wrap; gap: 9px 22px; margin: 0 0 19px; }
+.drive-toolbar label {display: inline-flex;align-items: center;gap: 8px; color: var(--drive-dim); min-height: 40px; font-size: .88rem;}
+.drive-toolbar select, .drive-content input[type="text"] {
+  padding: 8px 11px; border: 1px solid var(--drive-line); border-radius: 6px; color: var(--drive-fg);
+  background: var(--field); font: inherit; line-height: 1.4; min-height: 40px; max-width: 100%;
+}
+.drive-toolbar input[type="checkbox"] {width: 17px;height: 17px;accent-color: var(--drive-green);}
+.drive-toolbar output {margin-inline-start: auto;color: var(--drive-dim);font-size: .84rem;}
+.drive-content button {cursor: pointer;font: inherit;color: inherit;}
+.drive-content button:disabled { cursor: default; }
+.drive-content :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.drive-trips-grid, .drive-atlas-layout, .drive-charge-grid { display: grid; align-items: start; gap: 24px; }
+.drive-trips-grid { grid-template-columns: minmax(226px,.41fr) minmax(0, .86fr); }
+.drive-trips-grid > *, .drive-charge-grid > *, .drive-atlas-layout > * { min-width: 0; }
+.drive-trip-list, .drive-charge-table, .drive-places ol, .drive-charge-facts, .drive-plot {
+  border: 1px solid var(--drive-line); border-radius: var(--radius); background: var(--drive-surface);
+}
+.drive-trip-list {overflow: hidden;}
+.drive-trip-list button {
+  width: 100%; text-align: left; padding: 13px 16px; border: 0; border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--drive-hairline); background: transparent; display: flex;
+  justify-content: space-between; align-items: center; gap: 10px; min-height: 64px;
+}
+.drive-trip-list button:last-child { border-bottom: 0; }
+.drive-trip-list button:hover, .drive-charge-table tbody tr:hover { background: var(--raised); }
+.drive-trip-list button[aria-pressed="true"] { border-left-color: var(--drive-amber); background: var(--raised); }
+.drive-trip-list button:focus-visible, .drive-map-shell button:focus-visible, .drive-charge-table button:focus-visible {
+  outline-offset: -3px;
+}
+.drive-trip-list button > b { white-space: nowrap; font-size: 1.08rem; }
+.drive-trip-list button small, .drive-charge-table small, .drive-section-title time,
+.drive-map-key, .drive-legend { color: var(--drive-dim); font-size: .78rem; font-weight: 450; }
+.drive-trip-list button > span small, .drive-charge-table small {display: block; margin-top: 4px;}
+.drive-trip-list strong, .drive-charge-table strong {font-size: .95rem; font-weight: 650;}
+.drive-arrow {color: var(--drive-dim);}
+.drive-more {border: 1px solid var(--drive-line); border-radius: 6px; min-height: 40px; margin-top: 10px; padding-inline: 12px; background: var(--drive-surface);}
+.drive-section-title {display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding-bottom: 9px; border-bottom: 1px solid var(--drive-line); margin-bottom: 13px;}
+.drive-section-title h2, .drive-places h2 {font-size: 1.05rem; color: var(--drive-fg); margin: 0; line-height: 1.5;}
+.drive-stats {display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 1px; border: 1px solid var(--drive-line); overflow: hidden; border-radius: var(--radius); background: var(--drive-surface); margin-block: 0 16px;}
+.drive-stats > * { box-shadow: 0 0 0 1px var(--drive-line); background: var(--drive-surface); padding: 13px; border: 0; min-width: 0; }
+.drive-stats .metric strong {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:clamp(20px,2vw,27px);letter-spacing:-.02em;overflow-wrap:normal;}
+.drive-stats .metric small {white-space:nowrap;margin-left:0;}
+.drive-map-shell {position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--drive-line); background: var(--map-ground);}
+.drive-map-svg {display: block; width: 100%; aspect-ratio: 1.72; height: auto; background: var(--map-ground);}
+.drive-map-svg polyline { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.map-ground { fill:var(--map-ground); }.map-block { fill:var(--map-block); }.map-block-2 { fill:var(--map-block-2); }
+.drive-pin { fill:var(--muted); }.drive-pin-start,.drive-pin-end { stroke:var(--map-halo); fill:var(--amber); }.drive-pin-end { fill:var(--green); }
+.drive-map-road { stroke-linejoin:round; stroke: var(--map-road); stroke-width: 9px; }
+.drive-map-svg .track-path {stroke: var(--map-track); stroke-width: 3px; stroke-dasharray: 0.1px 6px; vector-effect: non-scaling-stroke;}
+.drive-map-svg .atlas-path {stroke: var(--map-track); stroke-width: 3.5px; opacity: .16; vector-effect: non-scaling-stroke;}
+.drive-map-place { fill: var(--map-label); font: 500 1em system-ui,sans-serif; paint-order: stroke; stroke: var(--map-halo); }
+.drive-map-place text {stroke-width: 3px; stroke-linejoin: round;}
+.drive-map-controls {position: absolute; inset: 9px 9px auto; display: flex; gap: 8px; justify-content: space-between; align-items: flex-start; pointer-events: none;}
+.drive-map-zoom, .drive-map-switch {display: inline-flex; pointer-events:auto; border: 1px solid var(--line-strong); border-radius: 6px; overflow:hidden; background: var(--surface);}
+.drive-map-zoom {margin-inline-start:auto;}
+.drive-map-shell button {border: 0; min-width: 34px; min-height: 34px; padding: 0 9px; font-size: .77rem; background: transparent; color: var(--ink);}
+.drive-map-shell button+button {border-left: 1px solid var(--line-strong);}
+.drive-map-shell button[aria-pressed="true"] {background:var(--ink);color: var(--surface);}
+.drive-map-shell button[aria-disabled="true"] {opacity: .45; cursor: default;}
+.drive-map-zoom button { font-size:1.1rem; }
+.drive-map-key,.drive-legend {display:flex; gap: 5px 16px; flex-wrap: wrap; justify-content:flex-start; padding: 9px 2px;}
+.drive-map-key span, .drive-legend span {display:inline-flex; align-items:center; gap:6px;}
+.drive-map-key span:last-child:not(:first-child){margin-inline-start: auto;}
+.drive-start,.drive-end {width: 8px; height:8px; border-radius:50%; background: var(--drive-amber);}
+.drive-end {background:var(--drive-green);}
+.drive-heat {width: 30px;height:4px; background:linear-gradient(90deg,var(--map-road),var(--map-track));}
+.drive-gap {margin: 5px 0 12px; color: var(--drive-amber); font-size: .82rem;}
+.drive-chart-title {display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size: .90rem; font-weight:650; margin: 20px 0 7px;}
+.drive-chart-title small {font-size:.8rem;color:var(--drive-dim);font-weight:500;}
+.drive-plot {padding: 12px 12px 3px;}
+.drive-plot svg {display:block;width:100%;height:auto;}
+.drive-plot svg text {fill:var(--muted);font:12px var(--text);}
+.drive-guide {stroke: var(--line);stroke-width: 1;vector-effect:non-scaling-stroke;}
+.drive-curve,.drive-curve-secondary {stroke:var(--series-1);fill: var(--series-1);}
+.drive-curve-secondary {stroke:var(--series-2);fill:var(--series-2);}
+.drive-curve polyline,.drive-curve-secondary polyline {fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.drive-curve-secondary polyline {stroke-dasharray:2 5;}
+.drive-ink,.drive-dashed {width:15px;height:0;border-top:2px solid var(--series-1);}
+.drive-dashed {border-top:2px dashed var(--series-2);}
+.drive-atlas-layout {grid-template-columns:minmax(0,1fr) minmax(225px,.32fr);margin-bottom:18px;}
+.drive-places ol {padding: 0; margin: 9px 0 0; list-style:none;counter-reset:place;}
+.drive-places li {display:flex;align-items:center;gap:10px; padding:12px; border-bottom:1px solid var(--drive-hairline);counter-increment:place;}
+.drive-places li:last-child{border-bottom:0;}
+.drive-places li:not(.drive-empty)::before {content:counter(place,decimal-leading-zero);font: .7rem ui-monospace,monospace;color:var(--drive-dim);}
+.drive-places li b {margin-inline-start:auto;font-size:.84rem;}
+.drive-empty {color:var(--drive-dim);padding:12px;}
+.drive-prices {margin:-4px 0 18px;color:var(--drive-dim);font-size:.85rem;}
+.drive-charge-table { overflow-x:auto; max-width:100%; margin-bottom:24px; }
+.drive-charge-table table {border-collapse:collapse;width:100%;min-width:670px;font-size:.86rem;white-space:nowrap;}
+.drive-charge-table th,.drive-charge-table td {padding:9px 12px;text-align:right;border-bottom:1px solid var(--drive-line);}
+.drive-charge-table thead th {font-weight:500;color:var(--drive-dim);font-size:.78rem;}
+.drive-charge-table tr > :first-child {text-align:left;}
+.drive-charge-table tbody tr {cursor:pointer;}
+.drive-charge-table tbody tr:last-child > * {border-bottom:0;}
+.drive-charge-table tbody th {padding:0;}
+.drive-charge-table tbody th button {display:block; width:100%; height:100%;border:0;background:transparent;text-align:left;padding:10px 14px;border-left:3px solid transparent;}
+.drive-charge-table .is-selected {background:var(--raised);}
+.drive-charge-table .is-selected button {border-left-color:var(--drive-green);}
+.drive-energy {color:var(--drive-green);}
+.drive-charge-grid {grid-template-columns:minmax(0,1fr) minmax(225px,.42fr);}
+.drive-charge-grid .drive-chart-title {margin-top:0;}
+.drive-charge-facts {padding:16px;}
+.drive-charge-facts dl {padding:0;margin:0;}
+.drive-charge-facts dl > div {padding:4px 0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.drive-charge-facts dt {color:var(--drive-dim);font-size:.86rem;}
+.drive-charge-facts dd {margin:0;font-size:.88rem;}
+@media(max-width:760px) {
+  .drive-trips-grid,.drive-atlas-layout,.drive-charge-grid {grid-template-columns:minmax(0,1fr);gap:18px;}
+  .drive-trip-list {max-height: 224px; overflow:auto;}
+  .drive-trip-list button {min-height:52px;padding:8px 12px;}
+  .drive-atlas-layout {margin-bottom:18px;}
+  .drive-places h2 {font-size:1rem;}
+  .drive-map-controls{inset:6px 6px auto;}
+  .drive-map-shell button{min-height:30px;}
+}
+@media(max-width:480px) {
+  .drive-content {padding-block-start:15px;}
+  .drive-stats { grid-template-columns: repeat(2,minmax(0,1fr));}
+  .drive-stats > * {padding:10px;}
+  .drive-stats > :last-child:nth-child(odd) {grid-column:1/-1;}
+  .drive-toolbar {gap:4px 12px;}
+  .drive-toolbar output {width:100%;margin:3px 0 0;}
+  .drive-plot {padding:8px 6px 0;}
+  .drive-map-place text {font-weight:700;}
+}

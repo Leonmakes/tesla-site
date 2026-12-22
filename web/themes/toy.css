@@ -1,0 +1,50 @@
+/* 小岛 and 草莓蛋糕 share this layout: rendered toy scenes on a plain colour, soft white cards. */
+:is([data-skin=island],[data-skin=cake]) h1 { font-family:"Yuanti SC","YouYuan",var(--text); font-weight:700 }
+:is([data-skin=island],[data-skin=cake]) .site-head { border:0 }
+:is([data-skin=island],[data-skin=cake]) .brand img { background:var(--ink); border-radius:11px; padding:5px }
+:is([data-skin=island],[data-skin=cake]) .skins fieldset { background:var(--soft); border-color:transparent; border-radius:20px }
+:is([data-skin=island],[data-skin=cake]) .skins label { border-radius:16px }
+:is([data-skin=island],[data-skin=cake]) .skins label:has(:checked) { background:var(--surface) }
+:is([data-skin=island],[data-skin=cake]) .login-link { border:0; background:var(--ink); color:#fff; border-radius:16px }
+:is([data-skin=island],[data-skin=cake]) .site-nav { border:0; background:none }
+:is([data-skin=island],[data-skin=cake]) .nav-row { gap:6px }
+:is([data-skin=island],[data-skin=cake]) .nav-row a { padding:9px 16px; border:0; border-radius:19px }
+:is([data-skin=island],[data-skin=cake]) .nav-row a:hover { background:var(--soft) }
+:is([data-skin=island],[data-skin=cake]) .nav-row [aria-current=page] { background:var(--surface); color:var(--ink); font-weight:700 }
+:is([data-skin=island],[data-skin=cake]) .lead { border:0; background:none }
+.lead-art img { display:block; width:100%; height:auto }
+:is([data-skin=island],[data-skin=cake]) .lead-art img { width:auto; max-width:100%; max-height:204px }
+:is([data-skin=island],[data-skin=cake]) .lead-home .lead-art img { width:100%; max-height:none }
+:is([data-skin=island],[data-skin=cake]) .lead-home .lead-art { justify-content:center }
+:is([data-skin=island],[data-skin=cake]) .lead-home h1 { font-size:clamp(40px,5vw,64px) }
+:is([data-skin=island],[data-skin=cake]) .vitals { gap:14px; padding:0 }
+:is([data-skin=island],[data-skin=cake]) .vitals>div { border-radius:var(--radius); padding:15px 20px; background:var(--surface); box-shadow:0 6px 20px var(--shade) }
+:is([data-skin=island],[data-skin=cake]) .vitals dd { font-size:30px }
+:is([data-skin=island],[data-skin=cake]) .vitals .soc { height:10px; border-radius:5px }
+:is([data-skin=island],[data-skin=cake]) .soc-fg { fill:var(--bar-now) }
+:is([data-skin=island],[data-skin=cake]) :is(.panel,.metrics,.drive-stats,.drive-trip-list,.drive-charge-table,.drive-places ol,.drive-charge-facts,.drive-plot,.ins-panel,.ins-scroll,.ins-rules,.ins-mail,.ins-mail-list,.drive-map-shell) { border:0; box-shadow:0 6px 20px var(--shade) }
+:is([data-skin=island],[data-skin=cake]) :is(.drive-trip-list,.list,.drive-places ol) { padding:8px }
+:is([data-skin=island],[data-skin=cake]) :is(.section-head,.drive-section-title,.ins-heading) { border:0; margin-bottom:6px; padding-inline:6px }
+:is([data-skin=island],[data-skin=cake]) .home-body { padding-top:24px }
+:is([data-skin=island],[data-skin=cake]) .record-row strong { font-size:19px }
+:is([data-skin=island],[data-skin=cake]) .record-row,:is([data-skin=island],[data-skin=cake]) .drive-trip-list button { border-radius:14px }
+:is([data-skin=island],[data-skin=cake]) .map-preview { padding:10px }
+:is([data-skin=island],[data-skin=cake]) .map-preview svg { border-radius:16px; border:0 }
+:is([data-skin=island],[data-skin=cake]) :is(.health,.ins-panel,.drive-plot,.drive-charge-facts,.signin) { padding:22px }
+:is([data-skin=island],[data-skin=cake]) .drive-trip-list button[aria-pressed=true] { background:var(--raised); border-left-color:transparent }
+:is([data-skin=island],[data-skin=cake]) .report-highlight { border:0; gap:14px }
+:is([data-skin=island],[data-skin=cake]) .report-highlight>div { border:0!important; background:var(--surface); border-radius:var(--radius); padding:18px 22px; box-shadow:0 6px 20px var(--shade) }
+:is([data-skin=island],[data-skin=cake]) .drive-map-road { stroke-width:14px }
+:is([data-skin=island],[data-skin=cake]) .drive-map-svg .track-path { stroke-dasharray:none; stroke-width:6px }
+:is([data-skin=island],[data-skin=cake]) .drive-map-svg .atlas-path { stroke-width:6px }
+:is([data-skin=island],[data-skin=cake]) :is(.ins-bar,.ins-bar-now) { rx:9px }
+@media (max-width:680px) {
+  :is([data-skin=island],[data-skin=cake]) .lead-home .lead-inner { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:10px }
+  :is([data-skin=island],[data-skin=cake]) .lead-home .lead-text { text-align:center; padding:0 }
+  :is([data-skin=island],[data-skin=cake]) .lead-home .lead-art { margin-block:2px 4px }
+  :is([data-skin=island],[data-skin=cake]) .lead-home .lead-art img { width:100%; max-width:400px; margin:0 }
+  :is([data-skin=island],[data-skin=cake]) .vitals { grid-template-columns:1fr 1fr; gap:10px; padding-bottom:8px }
+  :is([data-skin=island],[data-skin=cake]) .vitals>div:first-child { grid-column:auto }
+  :is([data-skin=island],[data-skin=cake]) .vitals dd { font-size:24px }
+  :is([data-skin=island],[data-skin=cake]) :is(.health,.ins-panel,.drive-plot,.drive-charge-facts,.signin) { padding:18px 14px }
+}

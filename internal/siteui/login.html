@@ -1,0 +1,16 @@
+{{template "head" "车主登录"}}
+<header class="site-head"><div class="wrap head-row">{{template "brand"}}<a class="login-link" href="/demo/">示例数据</a></div></header>
+<main id="content" tabindex="-1">
+  <div class="lead"><div class="wrap owner-lead"><h1>车主登录</h1></div></div>
+  <div class="wrap login-body">
+    <section class="panel signin" aria-labelledby="login-state">
+      <h2 id="login-state">{{.Title}}</h2>
+      <p>{{.Detail}}</p>
+      <div class="toolbar">
+        {{if .Action}}<a class="button" href="/auth/start">{{.Action}}</a>{{end}}
+        <a class="button" href="/demo/">浏览示例</a>
+      </div>
+    </section>
+  </div>
+</main>
+{{template "foot"}}
